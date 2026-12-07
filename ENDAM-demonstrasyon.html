@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102d63">
+<title>ENDAM — École Notre-Dame de Meyer</title>
+<style>
+:root{--blue:#102d63;--blue2:#17458e;--gold:#d8ad48;--ink:#17243b;--muted:#68758a;--bg:#f3f6fb;--white:#fff;--line:#e4eaf2;--green:#16845b;--red:#b33b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,var(--blue),var(--blue2));color:white;padding:22px 18px}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px}.logo{width:54px;height:54px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-weight:900;color:var(--gold);font-size:18px}
+h1{font-size:22px;margin:0}header p{margin:3px 0 0;color:#e3eafa;font-size:13px}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;display:flex;overflow:auto;padding:8px max(12px,calc((100% - 1100px)/2));gap:7px}
+nav button{border:0;background:transparent;color:var(--blue);padding:10px 13px;border-radius:9px;white-space:nowrap;font-weight:700;cursor:pointer}
+nav button.active,nav button:hover{background:#eaf0fb}
+main{max-width:1100px;margin:24px auto;padding:0 14px 40px}.hero{background:linear-gradient(120deg,#fff,#eef3fb);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:18px}
+.eyebrow{color:#9b741d;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:12px}.hero h2{font-size:clamp(25px,5vw,38px);line-height:1.12;color:var(--blue);margin:8px 0}.hero p{max-width:650px;color:var(--muted)}
+.btn{border:0;border-radius:9px;background:var(--blue);color:white;padding:11px 15px;font-weight:700;cursor:pointer}.btn.gold{background:var(--gold);color:#17243b}.btn.light{background:#eaf0fb;color:var(--blue)}.btn.danger{background:var(--red)}.btn:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin:16px 0}.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 3px 12px #1b37600a}.metric{font-size:27px;font-weight:800;color:var(--blue)}.muted{color:var(--muted)}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 12px}.section-title h2{margin:0;color:var(--blue);font-size:22px}
+.page{display:none}.page.active{display:block}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.tile{padding:18px;background:white;border:1px solid var(--line);border-radius:13px}.tile b{display:block;color:var(--blue);font-size:17px;margin-bottom:5px}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #ccd6e4;border-radius:8px;background:white;font:inherit}textarea{min-height:80px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:570px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f5f7fb;color:var(--blue)}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#fff3d5;color:#805b0b;font-size:12px;font-weight:700}.pill.ok{background:#e0f5ec;color:#126342}.pill.no{background:#fde9e9;color:#9a2929}
+.notice{padding:13px;border-radius:10px;background:#fff6df;border:1px solid #f0dfad;color:#6d5114;margin:12px 0;font-size:13px}.empty{padding:20px;text-align:center;color:var(--muted)}
+footer{text-align:center;padding:22px;color:#e3eafa;background:var(--blue);font-size:13px}
+@media(max-width:600px){header{padding:16px 13px}.hero{padding:20px}.top h1{font-size:18px}main{margin-top:16px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">ENDAM</div><div><h1>École Notre-Dame de Meyer</h1><p>Savoir • Discipline • Réussite</p></div></div></header>
+<nav id="nav">
+<button class="active" data-page="accueil">Akèy</button>
+<button data-page="admin">Administrasyon</button>
+<button data-page="eleves">Elèv yo</button>
+<button data-page="enseignants">Pwofesè</button>
+<button data-page="parents">Paran</button>
+<button data-page="finances">Finans</button>
+<button data-page="contact">Kontak</button>
+</nav>
+<main>
+<section class="page active" id="accueil">
+<div class="hero"><div class="eyebrow">Byenveni nan ENDAM</div><h2>Plis pase yon lekòl,<br>yon misyon pou lavni!</h2><p>Nou angaje nou pou bay elèv yo bon jan fòmasyon, disiplin ak konesans pou yo prepare avni yo.</p><button class="btn gold" onclick="showPage('contact')">Kontakte lekòl la</button></div>
+<div class="grid"><div class="card"><div class="metric">3</div><b>Sik lekòl</b><span class="muted">Preskolè • Primè • Segondè</span></div><div class="card"><div class="metric">ENDAM</div><b>Yon kominote</b><span class="muted">Elèv, paran ak anseyan</span></div><div class="card"><div class="metric">2026–2027</div><b>Ane akademik</b><span class="muted">Tanpri konfime ane lekòl la anvan piblikasyon</span></div></div>
+<div class="section-title"><h2>Sa n ap ofri</h2></div><div class="tiles"><div class="tile"><b>Preskolè</b><span class="muted">Premye etap aprantisaj timoun yo.</span></div><div class="tile"><b>Primè</b><span class="muted">Baz solid nan lekti, ekriti ak matematik.</span></div><div class="tile"><b>Segondè</b><span class="muted">Preparasyon pou etid siperyè ak lavi.</span></div></div>
+</section>
+<section class="page" id="admin">
+<div class="section-title"><h2>Espas administrasyon</h2></div>
+<div class="notice"><b>Direktè Jeneral:</b> Destin Joseph Jidner. Nan vèsyon reyèl la, se direktè a sèlman ki dwe gen dwa valide oswa refize peman ak depans. Paj sa a se demonstrasyon lokal, li pa yon sistèm kont sekirize.</div>
+<div class="grid"><div class="card"><div class="metric" id="countStudents">0</div><b>Elèv anrejistre sou aparèy sa a</b></div><div class="card"><div class="metric" id="countPayments">0</div><b>Peman anrejistre</b></div><div class="card"><div class="metric" id="countPending">0</div><b>Peman an atant</b></div></div>
+<div class="panel"><h3>Ajoute yon elèv</h3><form id="studentForm"><div class="formgrid"><div><label>Non konplè</label><input name="name" required></div><div><label>Klas</label><input name="grade" placeholder="Egzanp: 7yèm ane" required></div><div><label>Non paran</label><input name="parent"></div><div><label>Telefòn paran (opsyonèl)</label><input name="phone"></div></div><p><button class="btn">Anrejistre elèv la</button></p></form></div>
+<div class="panel" style="margin-top:14px"><h3>Ajoute yon peman (demonstrasyon)</h3><form id="paymentForm"><div class="formgrid"><div><label>Non elèv</label><input name="student" required></div><div><label>Montan</label><input name="amount" type="number" min="1" required></div><div><label>Rezon peman</label><input name="reason" placeholder="Frè lekòl, enskripsyon..." required></div></div><p><button class="btn">Soumèt peman pou validasyon</button></p></form></div>
+</section>
+<section class="page" id="eleves"><div class="section-title"><h2>Lis elèv yo</h2><button class="btn light" onclick="render()">Rafrechi</button></div><div class="tablewrap"><table><thead><tr><th>Non</th><th>Klas</th><th>Paran</th><th>Telefòn</th></tr></thead><tbody id="studentRows"></tbody></table></div></section>
+<section class="page" id="enseignants"><div class="section-title"><h2>Espas pwofesè</h2></div><div class="panel"><p>Modil sa a rezève pou lis pwofesè, klas yo, prezans, nòt ak kanè.</p><p class="muted">Pou mete enfòmasyon reyèl, fòk nou ajoute yon bazdone ak kont itilizatè sekirize.</p></div></section>
+<section class="page" id="parents"><div class="section-title"><h2>Espas paran</h2></div><div class="panel"><p>Paran yo pral kapab konsilte nòt, prezans, bilten ak anons lekòl la nan vèsyon konplè a.</p><p class="muted">Pa antre enfòmasyon pèsonèl elèv sou demonstrasyon sa a.</p></div></section>
+<section class="page" id="finances"><div class="section-title"><h2>Finans ak validasyon</h2></div><div class="notice">Demonstrasyon sèlman: bouton yo pa bay okenn sekirite reyèl. Nan sistèm final la, validasyon dwe fèt sou sèvè a ak kont direktè a sèlman.</div><div class="tablewrap"><table><thead><tr><th>Elèv</th><th>Montan</th><th>Rezon</th><th>Estati</th><th>Aksyon demonstrasyon</th></tr></thead><tbody id="paymentRows"></tbody></table></div></section>
+<section class="page" id="contact"><div class="section-title"><h2>Kontakte ENDAM</h2></div><div class="panel"><p><b>École Notre-Dame de Meyer (ENDAM)</b></p><p>Direktè Jeneral: Destin Joseph Jidner</p><p class="muted">Adrès, nimewo telefòn, imèl ak logo ofisyèl la poko antre. N ap mete yo lè lekòl la konfime enfòmasyon sa yo.</p></div></section>
+</main>
+<footer>ENDAM — École Notre-Dame de Meyer<br>Savoir • Discipline • Réussite</footer>
+<script>
+const getData=(key)=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}};
+const saveData=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));render();window.scrollTo(0,0)}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+document.getElementById('studentForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const a=getData('endam_students');a.push({name:f.get('name'),grade:f.get('grade'),parent:f.get('parent'),phone:f.get('phone')});saveData('endam_students',a);e.target.reset();render();alert('Elèv la ajoute sou aparèy sa a.')});
+document.getElementById('paymentForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const a=getData('endam_payments');a.push({student:f.get('student'),amount:f.get('amount'),reason:f.get('reason'),status:'An atant'});saveData('endam_payments',a);e.target.reset();render();alert('Peman an antre nan lis demonstrasyon an.')});
+function render(){const s=getData('endam_students'),p=getData('endam_payments');document.getElementById('countStudents').textContent=s.length;document.getElementById('countPayments').textContent=p.length;document.getElementById('countPending').textContent=p.filter(x=>x.status==='An atant').length;
+document.getElementById('studentRows').innerHTML=s.length?s.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.grade)}</td><td>${esc(x.parent||'—')}</td><td>${esc(x.phone||'—')}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Pa gen elèv ki anrejistre.</td></tr>';
+document.getElementById('paymentRows').innerHTML=p.length?p.map((x,i)=>`<tr><td>${esc(x.student)}</td><td>${esc(x.amount)}</td><td>${esc(x.reason)}</td><td><span class="pill ${x.status==='Valide'?'ok':x.status==='Refize'?'no':''}">${esc(x.status)}</span></td><td>${x.status==='An atant'?`<button class="btn" onclick="decide(${i},'Valide')">Valide*</button> <button class="btn danger" onclick="decide(${i},'Refize')">Refize*</button>`:'—'}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Pa gen peman pou kounye a.</td></tr>'}
+function decide(i,status){if(!confirm('Sa a se yon aksyon demonstrasyon lokal. Kontinye?'))return;const p=getData('endam_payments');p[i].status=status;saveData('endam_payments',p);render();alert('Estati demonstrasyon an chanje. Sa pa reprezante yon validasyon finansye reyèl.')}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script>
+</body>
+</html>
